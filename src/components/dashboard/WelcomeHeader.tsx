@@ -1,0 +1,47 @@
+import React from 'react';
+import { Building2, Users, Plus } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+
+interface WelcomeHeaderProps {
+  userName?: string;
+}
+
+export const WelcomeHeader: React.FC<WelcomeHeaderProps> = ({ userName = 'Tim' }) => {
+  return (
+    <div className="mb-8">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="w-full md:w-2/3 lg:w-3/4">
+          <h1 className="text-xl font-bold text-gray-900 dark:text-white md:text-3xl">
+            Welcome back, {userName}!
+          </h1>
+          <p className="mt-1 text-xs text-gray-600 dark:text-gray-400 md:text-sm">
+            Here's your daily scoop on Bitscale!
+          </p>
+        </div>
+
+        <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
+          <Button
+            variant="outline"
+            className="w-full sm:w-auto"
+          >
+            <Building2 className="h-4 w-4" />
+            <span>Find Companies</span>
+          </Button>
+          <Button
+            variant="outline"
+            className="w-full sm:w-auto"
+          >
+            <Users className="h-4 w-4" />
+            <span>Find People</span>
+          </Button>
+          <Button className="w-full sm:w-auto">
+            <Plus className="h-4 w-4" />
+            <span>New Grid</span>
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+
