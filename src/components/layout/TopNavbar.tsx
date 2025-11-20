@@ -50,7 +50,12 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           />
 
           {/* User Avatar */}
-          <Avatar fallback="TM" size="md" />
+          <Avatar
+            src="https://i.pravatar.cc/80?img=33"
+            alt="User avatar"
+            fallback="TM"
+            size="md"
+          />
         </div>
       </div>
     </div>

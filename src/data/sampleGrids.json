@@ -1,0 +1,94 @@
+[
+  {
+    "id": "1",
+    "name": "Workbook - Testing design Ideas for grid and workbook",
+    "icon": "file-text",
+    "starred": false,
+    "editorName": "Sam Taylor",
+    "editorAvatar": "ST",
+    "lastEdited": "06 Aug, 2025"
+  },
+  {
+    "id": "2",
+    "name": "LinkedIn",
+    "icon": "linkedin",
+    "starred": false,
+    "editorName": "Chris Parker",
+    "editorAvatar": "CP",
+    "lastEdited": "06 Aug, 2025"
+  },
+  {
+    "id": "3",
+    "name": "Sales nav",
+    "icon": "compass",
+    "starred": false,
+    "editorName": "Jone Doe",
+    "editorAvatar": "JD",
+    "lastEdited": "06 Aug, 2025"
+  },
+  {
+    "id": "4",
+    "name": "find company",
+    "icon": "building-2",
+    "starred": true,
+    "editorName": "Alex Morgan",
+    "editorAvatar": "AM",
+    "lastEdited": "06 Aug, 2025"
+  },
+  {
+    "id": "5",
+    "name": "import csv",
+    "icon": "upload",
+    "starred": true,
+    "editorName": "Drew Wilson",
+    "editorAvatar": "DW",
+    "lastEdited": "06 Aug, 2025"
+  },
+  {
+    "id": "6",
+    "name": "Find people",
+    "icon": "users",
+    "starred": true,
+    "editorName": "Jone Doe",
+    "editorAvatar": "JD",
+    "lastEdited": "06 Aug, 2025"
+  },
+  {
+    "id": "7",
+    "name": "Google maps",
+    "icon": "map-pin",
+    "starred": false,
+    "editorName": "Jone Doe",
+    "editorAvatar": "JD",
+    "lastEdited": "06 Aug, 2025"
+  },
+  {
+    "id": "8",
+    "name": "google search results",
+    "icon": "search",
+    "starred": false,
+    "editorName": "Jone Doe",
+    "editorAvatar": "JD",
+    "lastEdited": "06 Aug, 2025"
+  },
+  {
+    "id": "9",
+    "name": "factors",
+    "icon": "percentage",
+    "starred": false,
+    "editorName": "Jone Doe",
+    "editorAvatar": "JD",
+    "lastEdited": "06 Aug, 2025"
+  },
+  {
+    "id": "10",
+    "name": "Hubspot List - 10 (05 Aug 25)",
+    "icon": "list",
+    "starred": true,
+    "editorName": "Jone Doe",
+    "editorAvatar": "JD",
+    "lastEdited": "06 Aug, 2025"
+  }
+]
+
+

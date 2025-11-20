@@ -87,8 +87,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, onMobileClose })
               )}
             >
               <div className="-mr-1 flex -space-x-4">
-                <Avatar fallback="SO" size="sm" />
-                <Avatar fallback="GT" size="sm" />
+                <Avatar
+                  src="https://i.pravatar.cc/80?img=47"
+                  alt="Sales Ops workspace"
+                  fallback="SO"
+                  size="sm"
+                />
+                <Avatar
+                  src="https://i.pravatar.cc/80?img=12"
+                  alt="GTM Spaces workspace"
+                  fallback="GT"
+                  size="sm"
+                />
               </div>
               {!isCollapsed && (
                 <>

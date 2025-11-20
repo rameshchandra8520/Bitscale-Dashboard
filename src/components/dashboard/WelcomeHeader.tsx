@@ -1,14 +1,19 @@
 import React from 'react';
 import { Building2, Users, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { cn } from '@/lib/utils';
 
 interface WelcomeHeaderProps {
   userName?: string;
+  className?: string;
 }
 
-export const WelcomeHeader: React.FC<WelcomeHeaderProps> = ({ userName = 'Tim' }) => {
+export const WelcomeHeader: React.FC<WelcomeHeaderProps> = ({
+  userName = 'Tim',
+  className,
+}) => {
   return (
-    <div className="mb-8">
+    <div className={cn('mb-6', className)}>
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="w-full md:w-2/3 lg:w-3/4">
           <h1 className="text-xl font-bold text-gray-900 dark:text-white md:text-3xl">

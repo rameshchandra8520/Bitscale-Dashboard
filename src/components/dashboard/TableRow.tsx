@@ -43,7 +43,7 @@ export const TableRow: React.FC<TableRowProps> = ({ item, onStarToggle }) => {
   const IconComponent = iconMap[item.icon] || FileText;
 
   return (
-    <div className="group grid grid-cols-1 gap-4 px-6 py-4 transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/50 md:grid-cols-[auto_1fr_auto_auto_auto] md:items-center">
+    <div className="group grid grid-cols-1 gap-3 px-4 py-3 transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/50 md:grid-cols-[auto_1fr_auto_auto_auto] md:items-center">
       {/* Icon and Star */}
       <div className="flex items-center gap-3">
         <button
@@ -93,9 +93,9 @@ export const TableRow: React.FC<TableRowProps> = ({ item, onStarToggle }) => {
       </div>
 
       {/* Editor */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 text-sm">
         <Avatar fallback={item.editorAvatar} size="sm" />
-        <span className="text-sm text-gray-600 dark:text-gray-400">
+        <span className="text-gray-600 dark:text-gray-400">
           {item.editorName}
         </span>
       </div>
