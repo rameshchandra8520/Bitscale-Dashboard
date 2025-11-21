@@ -11,12 +11,14 @@ interface TopNavbarProps {
   onMobileMenuToggle: () => void;
   isDarkMode: boolean;
   onDarkModeToggle: () => void;
+  onStartTour?: () => void;
 }
 
 export const TopNavbar: React.FC<TopNavbarProps> = ({
   onMobileMenuToggle,
   isDarkMode,
   onDarkModeToggle,
+  onStartTour,
 }) => {
   return (
     <div className="sticky top-0 z-30 h-[65px] border-b border-gray-200 bg-white/80 backdrop-blur-md dark:border-gray-800 dark:bg-gray-900/80">
@@ -51,7 +53,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           </div>
 
           {/* Dark Mode Toggle */}
-          <div className="order-2 sm:order-none">
+          <div className="order-2 sm:order-none" data-tour="darkmode-toggle">
             <IconButton
               icon={isDarkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               onClick={onDarkModeToggle}
@@ -60,7 +62,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           </div>
 
           {/* User Avatar */}
-          <div className="order-3 sm:order-none">
+          <div className="order-3 sm:order-none" data-tour="profile-menu">
             <Dropdown
               trigger={
                 <button
@@ -131,6 +133,19 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
                   </div>
                   <ChevronRight className="h-4 w-4 text-gray-400" />
                 </DropdownItem>
+
+                {onStartTour && (
+                  <DropdownItem
+                    onClick={onStartTour}
+                    className="flex items-center justify-between px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700/50 transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center gap-3">
+                      <HelpCircle className="h-4 w-4 text-gray-500 dark:text-gray-400" />
+                      <span>Replay Tutorial</span>
+                    </div>
+                    <ChevronRight className="h-4 w-4 text-gray-400" />
+                  </DropdownItem>
+                )}
               </div>
 
               {/* Sign Out */}

@@ -77,7 +77,7 @@ export const GridTable: React.FC<GridTableProps> = ({ items, onStarToggle, isLoa
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
+    <div className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900" data-tour="table-list">
       {/* Table Header */}
       <div className="hidden border-b border-gray-100 bg-gray-50/60 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.08em] text-gray-500 dark:border-gray-800 dark:bg-gray-800/40 dark:text-gray-400 md:grid md:grid-cols-[auto_minmax(0,1.6fr)_minmax(0,1fr)_140px_56px] md:gap-4">
         <div className="w-9"></div>

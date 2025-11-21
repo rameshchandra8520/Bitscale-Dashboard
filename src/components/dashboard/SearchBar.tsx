@@ -28,7 +28,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 
   return (
     <div className={cn('flex items-center gap-2', className)}>
-      <div className="relative flex-1">
+      <div className="relative flex-1" data-tour="search-bar">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
         <input
           type="search"
@@ -50,7 +50,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           </button>
         )} */}
       </div>
-      <div className="hidden gap-1 rounded-full border border-gray-200 p-1 text-gray-500 dark:border-gray-700 dark:text-gray-200 sm:flex">
+      <div className="hidden gap-1 rounded-full border border-gray-200 p-1 text-gray-500 dark:border-gray-700 dark:text-gray-200 sm:flex" data-tour="grid-list-toggle">
         <IconButton
           icon={<LayoutGrid className="h-4 w-4" />}
           size="sm"

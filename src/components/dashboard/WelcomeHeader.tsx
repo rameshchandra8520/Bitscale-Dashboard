@@ -42,11 +42,15 @@ export const WelcomeHeader: React.FC<WelcomeHeaderProps> = ({
               variant="outline"
               className="w-full sm:w-auto"
               onClick={() => setIsFindPeopleOpen(true)}
+              data-tour="find-people"
             >
               <Users className="h-4 w-4" />
               <span>Find People</span>
             </Button>
-            <Button className="w-full sm:w-auto">
+            <Button 
+              className="w-full sm:w-auto"
+              data-tour="new-grid"
+            >
               <Plus className="h-4 w-4" />
               <span>New Grid</span>
             </Button>

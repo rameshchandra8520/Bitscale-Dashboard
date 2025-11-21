@@ -19,6 +19,7 @@ interface TabsProps {
 export const Tabs: React.FC<TabsProps> = ({ activeTab, onTabChange, className }) => {
   return (
     <div
+      data-tour="tabs"
       className={cn(
         'flex max-w-full flex-wrap items-center gap-3 overflow-x-auto whitespace-nowrap text-[13px] font-medium sm:flex-nowrap sm:gap-4 sm:text-sm',
         className

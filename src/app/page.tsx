@@ -104,7 +104,7 @@ export default function Home() {
                 
                 {/* Pagination */}
                 {totalPages > 1 && (
-                  <div className="mt-4 flex flex-col items-center justify-between gap-4 border-t border-gray-100 pt-4 dark:border-gray-800 sm:flex-row">
+                  <div className="mt-4 flex flex-col items-center justify-between gap-4 border-t border-gray-100 pt-4 dark:border-gray-800 sm:flex-row" data-tour="pagination">
                   <div className="text-sm text-gray-600 dark:text-gray-400">
                     Showing {(currentPage - 1) * ITEMS_PER_PAGE + 1} to {Math.min(currentPage * ITEMS_PER_PAGE, filteredItems.length)} of {filteredItems.length} grids
                   </div>
