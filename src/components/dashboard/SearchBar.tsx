@@ -39,7 +39,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           spellCheck={false}
           className="w-full rounded-full border border-gray-200 bg-white py-1.5 pl-9 pr-8 text-sm placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 sm:py-2"
         />
-        {value && (
+        {/* {value && (
           <button
             type="button"
             onClick={handleClear}
@@ -48,7 +48,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           >
             ×
           </button>
-        )}
+        )} */}
       </div>
       <div className="hidden gap-1 rounded-full border border-gray-200 p-1 text-gray-500 dark:border-gray-700 dark:text-gray-200 sm:flex">
         <IconButton

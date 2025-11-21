@@ -66,16 +66,16 @@ const ChecklistItemComponent: React.FC<ChecklistItemComponentProps> = ({ item })
   return (
     <button
       className={cn(
-        'flex w-full items-center gap-2 rounded-2xl text-left text-sm font-medium text-slate-700 shadow-sm transition hover:border-blue-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-200 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-200 dark:hover:border-slate-500',
+        'flex w-full items-center gap-2 rounded-2xl text-left text-sm font-medium text-slate-700 transition hover:border-blue-200 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-200 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-200 dark:hover:border-slate-500',
         item.completed && 'text-slate-500 dark:text-slate-400'
       )}
     >
       {item.completed ? (
-        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-50 text-blue-600 dark:bg-blue-500/20 dark:text-blue-300">
+        <div className="flex h-6 w-6 items-center justify-center rounded-full  text-blue-600 dark:text-blue-300">
           <CheckCircle2 className="h-4 w-4" />
         </div>
       ) : (
-        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500">
+        <div className="flex h-6 w-6 items-center justify-center rounded-full text-slate-400 dark:text-slate-500">
           <Circle className="h-4 w-4" />
         </div>
       )}

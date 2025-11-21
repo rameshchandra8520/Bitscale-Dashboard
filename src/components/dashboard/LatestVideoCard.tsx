@@ -121,14 +121,14 @@ export const LatestFromBitscale: React.FC = () => {
   }
 
   return (
-    <section className="rounded-2xl bg-[#ECF6FF] p-3 shadow-[0_12px_24px_rgba(15,70,130,0.08)] transition-colors dark:bg-[radial-gradient(circle_at_top,#1e293b,#0f172a)] dark:shadow-[0_12px_30px_rgba(0,0,0,0.5)] sm:p-4">
-      <div className="mb-2.5 flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-[#0A3E68] dark:text-white">Latest from Bitscale</h3>
-        <div className="flex items-center gap-1">
+    <section className="rounded-2xl bg-[#ECF6FF] p-3 shadow-[0_12px_24px_rgba(15,70,130,0.08)] transition-colors dark:bg-[radial-gradient(circle_at_top,#1e293b,#0f172a)] dark:shadow-[0_12px_30px_rgba(0,0,0,0.5)] sm:p-4 md:p-5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-base font-semibold text-[#0A3E68] dark:text-white">Latest from Bitscale</h3>
+        <div className="flex items-center gap-1.5">
           {slides.map((slide, index) => (
             <span
               key={slide.id}
-              className={`h-1 rounded-full transition-all ${
+              className={`h-1 rounded-full transition-all duration-300 ${
                 activeIndex === index
                   ? 'w-5 bg-[#1B74CF] dark:bg-blue-400'
                   : 'w-1.5 bg-[#8FC0E8] dark:bg-slate-600'
@@ -143,15 +143,24 @@ export const LatestFromBitscale: React.FC = () => {
         autoplay={{ delay: 1000, disableOnInteraction: true }}
         loop
         slidesPerView={1}
+        spaceBetween={16}
+        breakpoints={{
+          640: {
+            spaceBetween: 24,
+          },
+          768: {
+            spaceBetween: 28,
+          },
+        }}
         onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
         className="pb-1"
       >
         {slides.map((video) => (
           <SwiperSlide key={video.id}>
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <div
-                className="relative w-full overflow-hidden rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 shadow-lg dark:from-slate-700 dark:to-blue-900 sm:w-44"
-                style={{ aspectRatio: '16 / 9', maxHeight: '130px' }}
+                className="relative w-full overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 shadow-lg dark:from-slate-700 dark:to-blue-900 sm:w-48"
+                style={{ aspectRatio: '16 / 9', maxHeight: '180px' }}
               >
                 <img
                   src={video.thumbnail}
@@ -178,8 +187,10 @@ export const LatestFromBitscale: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex flex-1 flex-col justify-center">
-                <h4 className="mb-1 text-sm bold text-[#0A1F2C] dark:text-white">{video.title}</h4>
+              <div className="flex flex-1 flex-col justify-center text-center sm:text-left">
+                <h4 className="mb-1 text-sm font-semibold text-[#0A1F2C] dark:text-white md:text-base">
+                  {video.title}
+                </h4>
                 <p
                   className="mb-1.5 text-xs text-[#4C5A67] dark:text-slate-300"
                   style={{

@@ -18,7 +18,12 @@ interface TabsProps {
 
 export const Tabs: React.FC<TabsProps> = ({ activeTab, onTabChange, className }) => {
   return (
-    <div className={cn('flex items-center gap-4 text-[13px] font-medium sm:text-sm', className)}>
+    <div
+      className={cn(
+        'flex max-w-full flex-wrap items-center gap-3 overflow-x-auto whitespace-nowrap text-[13px] font-medium sm:flex-nowrap sm:gap-4 sm:text-sm',
+        className
+      )}
+    >
       {tabs.map((tab) => (
         <button
           key={tab.id}

@@ -35,20 +35,20 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-gray-50 dark:bg-gray-950">
+    <div className="relative min-h-screen bg-gray-50 text-gray-900 transition-colors dark:bg-gray-950 dark:text-gray-100">
       <Sidebar
         isMobileOpen={isMobileMenuOpen}
         onMobileClose={() => setIsMobileMenuOpen(false)}
       />
 
-      <div className="flex flex-1 flex-col lg:pl-64">
-          <TopNavbar
-            onMobileMenuToggle={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            isDarkMode={isDarkMode}
-            onDarkModeToggle={toggleDarkMode}
-          />
-        <main className="flex-1 overflow-y-auto">
-          <div className="mx-auto max-w-7xl p-4 lg:p-6">
+      <div className="flex min-h-screen flex-1 flex-col lg:pl-64">
+        <TopNavbar
+          onMobileMenuToggle={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          isDarkMode={isDarkMode}
+          onDarkModeToggle={toggleDarkMode}
+        />
+        <main className="flex-1">
+          <div className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
             {children}
           </div>
         </main>
