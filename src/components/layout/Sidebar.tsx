@@ -63,7 +63,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, onMobileClose })
       >
         <div className="flex h-full flex-col">
           {/* Logo and Close Button */}
-          <div className="flex items-center justify-between border-b border-gray-200 p-4 dark:border-gray-800">
+          <div className="flex h-[65px] items-center justify-between border-b border-gray-200 px-4 py-2.5 dark:border-gray-800">
             {!isCollapsed && (
               <div className="flex items-center gap-2">
                 <div className="text-xl font-bold">Bitscale</div>

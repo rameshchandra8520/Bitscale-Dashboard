@@ -54,13 +54,17 @@ export const DialogContent: React.FC<DialogContentProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       {/* Backdrop */}
       <div 
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm animate-fade-in"
+        className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
         onClick={() => onOpenChange(false)}
+        style={{ 
+          margin: 0,
+          padding: 0,
+        }}
       />
       
       {/* Content */}
       <div className={cn(
-        "relative bg-white dark:bg-gray-900 rounded-xl shadow-2xl animate-zoom-in-95 max-h-[85vh] overflow-hidden flex flex-col",
+        "relative z-50 bg-white dark:bg-gray-900 rounded-xl shadow-2xl animate-zoom-in-95 max-h-[85vh] overflow-hidden flex flex-col",
         className
       )}>
         {showClose && (

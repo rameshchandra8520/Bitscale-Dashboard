@@ -5,6 +5,7 @@ import { Play } from 'lucide-react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
 import 'swiper/css';
+import { Skeleton } from '@/components/ui/Skeleton';
 
 type VideoSource = {
   url: string;
@@ -66,11 +67,15 @@ const extractVideoId = (url: string) => {
 export const LatestFromBitscale: React.FC = () => {
   const [videos, setVideos] = useState<VideoContent[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let mounted = true;
 
     const hydrateVideos = async () => {
+      // Add 1 second delay to show skeleton
+      await new Promise(resolve => setTimeout(resolve, 100));
+
       const hydrated = await Promise.all(
         videoSources.map(async (source) => {
           const id = extractVideoId(source.url);
@@ -98,6 +103,7 @@ export const LatestFromBitscale: React.FC = () => {
 
       if (mounted) {
         setVideos(hydrated);
+        setIsLoading(false);
       }
     };
 
@@ -115,6 +121,34 @@ export const LatestFromBitscale: React.FC = () => {
     description: src.fallbackDescription,
     thumbnail: `https://i.ytimg.com/vi/${extractVideoId(src.url)}/hqdefault.jpg`,
   }))), [videos]);
+
+  if (isLoading) {
+    return (
+      <section className="rounded-2xl bg-[#ECF6FF] p-3 shadow-[0_12px_24px_rgba(15,70,130,0.08)] transition-colors dark:bg-[radial-gradient(circle_at_top,#1e293b,#0f172a)] dark:shadow-[0_12px_30px_rgba(0,0,0,0.5)] sm:p-4 md:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <Skeleton className="h-5 w-40" />
+          <div className="flex items-center gap-1.5">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <Skeleton key={index} className="h-1 w-1.5 rounded-full" />
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div 
+            className="w-full sm:w-48" 
+            style={{ aspectRatio: '16 / 9', maxHeight: '180px' }}
+          >
+            <Skeleton className="h-full w-full rounded-2xl" />
+          </div>
+          <div className="flex flex-1 flex-col justify-center gap-2">
+            <Skeleton className="h-5 w-full" />
+            <Skeleton className="h-4 w-3/4" />
+            <Skeleton className="h-3 w-20" />
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   if (!slides.length) {
     return null;
@@ -159,8 +193,18 @@ export const LatestFromBitscale: React.FC = () => {
           <SwiperSlide key={video.id}>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <div
-                className="relative w-full overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 shadow-lg dark:from-slate-700 dark:to-blue-900 sm:w-48"
+                className="relative w-full cursor-pointer overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 shadow-lg transition-transform duration-200 hover:scale-[1.02] dark:from-slate-700 dark:to-blue-900 sm:w-48"
                 style={{ aspectRatio: '16 / 9', maxHeight: '180px' }}
+                onClick={() => window.open(video.url, '_blank', 'noopener,noreferrer')}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    window.open(video.url, '_blank', 'noopener,noreferrer');
+                  }
+                }}
+                aria-label={`Open ${video.title} on YouTube`}
               >
                 <img
                   src={video.thumbnail}
@@ -172,7 +216,11 @@ export const LatestFromBitscale: React.FC = () => {
                 <div className="absolute inset-0 flex items-center justify-center">
                   <button
                     aria-label={`Play ${video.title}`}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0A3E68] shadow-xl transition-transform duration-200 hover:scale-105"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0A3E68] shadow-xl transition-transform duration-200 hover:scale-110"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      window.open(video.url, '_blank', 'noopener,noreferrer');
+                    }}
                   >
                     <Play className="ml-1 h-4 w-4 fill-[#0A3E68]" />
                   </button>
@@ -187,8 +235,20 @@ export const LatestFromBitscale: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex flex-1 flex-col justify-center text-center sm:text-left">
-                <h4 className="mb-1 text-sm font-semibold text-[#0A1F2C] dark:text-white md:text-base">
+              <div 
+                className="flex flex-1 cursor-pointer flex-col justify-center text-center sm:text-left"
+                onClick={() => window.open(video.url, '_blank', 'noopener,noreferrer')}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    window.open(video.url, '_blank', 'noopener,noreferrer');
+                  }
+                }}
+                aria-label={`Open ${video.title} on YouTube`}
+              >
+                <h4 className="mb-1 text-sm font-semibold text-[#0A1F2C] transition-colors hover:text-blue-600 dark:text-white dark:hover:text-blue-400 md:text-base">
                   {video.title}
                 </h4>
                 <p

@@ -88,6 +88,231 @@
     "editorName": "Jone Doe",
     "editorAvatar": "JD",
     "lastEdited": "06 Aug, 2025"
+  },
+  {
+    "id": "11",
+    "name": "Marketing Campaign Q3",
+    "icon": "file-text",
+    "starred": false,
+    "editorName": "Sarah Johnson",
+    "editorAvatar": "SJ",
+    "lastEdited": "05 Aug, 2025"
+  },
+  {
+    "id": "12",
+    "name": "Lead Generation Database",
+    "icon": "users",
+    "starred": true,
+    "editorName": "Mike Chen",
+    "editorAvatar": "MC",
+    "lastEdited": "04 Aug, 2025"
+  },
+  {
+    "id": "13",
+    "name": "Sales Pipeline Analysis",
+    "icon": "percentage",
+    "starred": false,
+    "editorName": "Emma Davis",
+    "editorAvatar": "ED",
+    "lastEdited": "03 Aug, 2025"
+  },
+  {
+    "id": "14",
+    "name": "Customer Outreach List",
+    "icon": "linkedin",
+    "starred": true,
+    "editorName": "Ryan Martinez",
+    "editorAvatar": "RM",
+    "lastEdited": "02 Aug, 2025"
+  },
+  {
+    "id": "15",
+    "name": "Regional Office Locations",
+    "icon": "map-pin",
+    "starred": false,
+    "editorName": "Lisa Anderson",
+    "editorAvatar": "LA",
+    "lastEdited": "01 Aug, 2025"
+  },
+  {
+    "id": "16",
+    "name": "Product Launch Contacts",
+    "icon": "building-2",
+    "starred": true,
+    "editorName": "Tom Wilson",
+    "editorAvatar": "TW",
+    "lastEdited": "31 Jul, 2025"
+  },
+  {
+    "id": "17",
+    "name": "SEO Keywords Research",
+    "icon": "search",
+    "starred": false,
+    "editorName": "Jessica Brown",
+    "editorAvatar": "JB",
+    "lastEdited": "30 Jul, 2025"
+  },
+  {
+    "id": "18",
+    "name": "Integration Test Data",
+    "icon": "upload",
+    "starred": false,
+    "editorName": "David Lee",
+    "editorAvatar": "DL",
+    "lastEdited": "29 Jul, 2025"
+  },
+  {
+    "id": "19",
+    "name": "Partner Network Directory",
+    "icon": "compass",
+    "starred": true,
+    "editorName": "Maria Garcia",
+    "editorAvatar": "MG",
+    "lastEdited": "28 Jul, 2025"
+  },
+  {
+    "id": "20",
+    "name": "Quarterly Report Data",
+    "icon": "list",
+    "starred": false,
+    "editorName": "James White",
+    "editorAvatar": "JW",
+    "lastEdited": "27 Jul, 2025"
+  },
+  {
+    "id": "21",
+    "name": "Client Feedback Collection",
+    "icon": "file-text",
+    "starred": true,
+    "editorName": "Rachel Green",
+    "editorAvatar": "RG",
+    "lastEdited": "26 Jul, 2025"
+  },
+  {
+    "id": "22",
+    "name": "Event Attendees List",
+    "icon": "users",
+    "starred": false,
+    "editorName": "Kevin Harris",
+    "editorAvatar": "KH",
+    "lastEdited": "25 Jul, 2025"
+  },
+  {
+    "id": "23",
+    "name": "Competitor Analysis",
+    "icon": "building-2",
+    "starred": false,
+    "editorName": "Nicole Taylor",
+    "editorAvatar": "NT",
+    "lastEdited": "24 Jul, 2025"
+  },
+  {
+    "id": "24",
+    "name": "Social Media Leads",
+    "icon": "linkedin",
+    "starred": true,
+    "editorName": "Brian Clark",
+    "editorAvatar": "BC",
+    "lastEdited": "23 Jul, 2025"
+  },
+  {
+    "id": "25",
+    "name": "Webinar Registration",
+    "icon": "users",
+    "starred": false,
+    "editorName": "Amanda Scott",
+    "editorAvatar": "AS",
+    "lastEdited": "22 Jul, 2025"
+  },
+  {
+    "id": "26",
+    "name": "Market Research Data",
+    "icon": "search",
+    "starred": false,
+    "editorName": "Daniel Kim",
+    "editorAvatar": "DK",
+    "lastEdited": "21 Jul, 2025"
+  },
+  {
+    "id": "27",
+    "name": "Vendor Contact List",
+    "icon": "list",
+    "starred": true,
+    "editorName": "Olivia Martinez",
+    "editorAvatar": "OM",
+    "lastEdited": "20 Jul, 2025"
+  },
+  {
+    "id": "28",
+    "name": "Geographic Expansion Plan",
+    "icon": "map-pin",
+    "starred": false,
+    "editorName": "Robert King",
+    "editorAvatar": "RK",
+    "lastEdited": "19 Jul, 2025"
+  },
+  {
+    "id": "29",
+    "name": "Conversion Rate Analysis",
+    "icon": "percentage",
+    "starred": true,
+    "editorName": "Sophie Turner",
+    "editorAvatar": "ST",
+    "lastEdited": "18 Jul, 2025"
+  },
+  {
+    "id": "30",
+    "name": "Email Campaign Database",
+    "icon": "upload",
+    "starred": false,
+    "editorName": "William Adams",
+    "editorAvatar": "WA",
+    "lastEdited": "17 Jul, 2025"
+  },
+  {
+    "id": "31",
+    "name": "Sales Territory Mapping",
+    "icon": "compass",
+    "starred": false,
+    "editorName": "Grace Hill",
+    "editorAvatar": "GH",
+    "lastEdited": "16 Jul, 2025"
+  },
+  {
+    "id": "32",
+    "name": "Customer Success Stories",
+    "icon": "file-text",
+    "starred": true,
+    "editorName": "Ethan Moore",
+    "editorAvatar": "EM",
+    "lastEdited": "15 Jul, 2025"
+  },
+  {
+    "id": "33",
+    "name": "Prospect Qualification",
+    "icon": "users",
+    "starred": false,
+    "editorName": "Lily Cooper",
+    "editorAvatar": "LC",
+    "lastEdited": "14 Jul, 2025"
+  },
+  {
+    "id": "34",
+    "name": "Industry Contacts",
+    "icon": "building-2",
+    "starred": true,
+    "editorName": "Nathan Bell",
+    "editorAvatar": "NB",
+    "lastEdited": "13 Jul, 2025"
+  },
+  {
+    "id": "35",
+    "name": "Content Marketing Leads",
+    "icon": "linkedin",
+    "starred": false,
+    "editorName": "Zoe Wright",
+    "editorAvatar": "ZW",
+    "lastEdited": "12 Jul, 2025"
   }
 ]
 

@@ -17,8 +17,8 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
   onDarkModeToggle,
 }) => {
   return (
-    <div className="sticky top-0 z-30 border-b border-gray-200 bg-white/80 backdrop-blur-md dark:border-gray-800 dark:bg-gray-900/80">
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 lg:px-6">
+    <div className="sticky top-0 z-30 h-[65px] border-b border-gray-200 bg-white/80 backdrop-blur-md dark:border-gray-800 dark:bg-gray-900/80">
+      <div className="flex h-full flex-wrap items-center justify-between gap-3 px-4 py-2.5 lg:px-6">
         {/* Left Section */}
         <div className="flex flex-1 items-center gap-3 sm:flex-none">
           <button
@@ -33,9 +33,9 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
         </div>
 
         {/* Right Section */}
-        <div className="flex flex-row items-center justify-end gap-2 sm:flex-none sm:gap-3">
+        <div className="flex flex-row items-center justify-end gap-1 sm:flex-none sm:gap-2">
           {/* Credits + Booster Plan Card */}
-          <div className="order-2 flex w-full w-fit items-center justify-between rounded-2xl bg-green-50/80 px-3 py-1.5 text-xs text-green-900 shadow-sm dark:bg-emerald-900/30 dark:text-emerald-100 sm:order-none sm:w-auto sm:gap-4 sm:rounded-full sm:px-4 sm:py-2 sm:text-sm">
+          <div className="order-1 flex w-fit items-center justify-between rounded-2xl bg-green-50/80 px-3 py-1 text-xs text-green-900 shadow-sm dark:bg-emerald-900/30 dark:text-emerald-100 sm:order-none sm:w-auto sm:gap-4 sm:rounded-full sm:px-4 sm:py-2 sm:text-sm">
             <div className="flex items-center gap-2">
               <Coins className="h-4 w-4 text-green-600 dark:text-emerald-300" />
               <span>
@@ -49,19 +49,24 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
           </div>
 
           {/* Dark Mode Toggle */}
-          <IconButton
-            icon={isDarkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            onClick={onDarkModeToggle}
-            variant="ghost"
-          />
+          <div className="order-2 sm:order-none">
+            <IconButton
+              icon={isDarkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              onClick={onDarkModeToggle}
+              variant="ghost"
+            />
+          </div>
 
           {/* User Avatar */}
-          <Avatar
-            src="https://i.pravatar.cc/80?img=33"
-            alt="User avatar"
-            fallback="TM"
-            size="md"
-          />
+          <div className="order-3 sm:order-none">
+            <Avatar
+              src="https://i.pravatar.cc/80?img=33"
+              alt="User avatar"
+              fallback="TM"
+              size="md"
+              className="h-9 w-9 sm:h-10 sm:w-10"
+            />
+          </div>
         </div>
       </div>
     </div>

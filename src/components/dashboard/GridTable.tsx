@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp, ArrowUpDown } from 'lucide-react';
 import { TableRow } from './TableRow';
+import { TableRowSkeleton } from './TableRowSkeleton';
 
 export interface GridItem {
   id: string;
@@ -20,9 +21,10 @@ type SortDirection = 'asc' | 'desc';
 interface GridTableProps {
   items: GridItem[];
   onStarToggle: (id: string) => void;
+  isLoading?: boolean;
 }
 
-export const GridTable: React.FC<GridTableProps> = ({ items, onStarToggle }) => {
+export const GridTable: React.FC<GridTableProps> = ({ items, onStarToggle, isLoading = false }) => {
   const [sortConfig, setSortConfig] = useState<{
     key: SortKey;
     direction: SortDirection;
@@ -109,14 +111,22 @@ export const GridTable: React.FC<GridTableProps> = ({ items, onStarToggle }) => 
       </div>
 
       {/* Table Body */}
-      <div className="divide-y divide-gray-100 dark:divide-gray-800 md:[&>div:nth-child(odd)]:bg-gray-50/40 md:[&>div:nth-child(odd)]:dark:bg-gray-800/40">
-        {sortedItems.map((item) => (
-          <TableRow
-            key={item.id}
-            item={item}
-            onStarToggle={() => onStarToggle(item.id)}
-          />
-        ))}
+      <div className="min-h-[200px] divide-y divide-gray-100 dark:divide-gray-800 md:[&>div:nth-child(odd)]:bg-gray-50/40 md:[&>div:nth-child(odd)]:dark:bg-gray-800/40">
+        {isLoading ? (
+          <>
+            {Array.from({ length: 5 }).map((_, index) => (
+              <TableRowSkeleton key={`skeleton-${index}`} />
+            ))}
+          </>
+        ) : (
+          sortedItems.map((item) => (
+            <TableRow
+              key={item.id}
+              item={item}
+              onStarToggle={() => onStarToggle(item.id)}
+            />
+          ))
+        )}
       </div>
     </div>
   );
