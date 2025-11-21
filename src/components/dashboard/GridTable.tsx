@@ -75,14 +75,14 @@ export const GridTable: React.FC<GridTableProps> = ({ items, onStarToggle }) => 
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
+    <div className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
       {/* Table Header */}
-      <div className="hidden border-b border-gray-200 bg-gray-50 px-4 py-2 text-xs dark:border-gray-800 dark:bg-gray-800/50 md:grid md:grid-cols-[auto_1fr_auto_auto_auto] md:gap-4">
-        <div className="w-8"></div>
+      <div className="hidden border-b border-gray-100 bg-gray-50/60 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.08em] text-gray-500 dark:border-gray-800 dark:bg-gray-800/40 dark:text-gray-400 md:grid md:grid-cols-[auto_minmax(0,1.6fr)_minmax(0,1fr)_140px_56px] md:gap-4">
+        <div className="w-9"></div>
         <button
           type="button"
           onClick={() => handleSort('name')}
-          className="flex items-center text-left font-semibold uppercase tracking-wide text-gray-600 transition hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
+          className="flex items-center text-left transition hover:text-gray-900 dark:hover:text-gray-100"
         >
           Name
           <SortIndicator column="name" />
@@ -90,7 +90,7 @@ export const GridTable: React.FC<GridTableProps> = ({ items, onStarToggle }) => 
         <button
           type="button"
           onClick={() => handleSort('editorName')}
-          className="flex items-center text-left font-semibold uppercase tracking-wide text-gray-600 transition hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
+          className="flex items-center text-left transition hover:text-gray-900 dark:hover:text-gray-100"
         >
           Edited by
           <SortIndicator column="editorName" />
@@ -98,18 +98,18 @@ export const GridTable: React.FC<GridTableProps> = ({ items, onStarToggle }) => 
         <button
           type="button"
           onClick={() => handleSort('lastEdited')}
-          className="flex items-center text-left font-semibold uppercase tracking-wide text-gray-600 transition hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
+          className="flex items-center text-left transition hover:text-gray-900 dark:hover:text-gray-100"
         >
           Last edited
           <SortIndicator column="lastEdited" />
         </button>
-        <div className="w-8 font-semibold uppercase tracking-wide text-gray-600 dark:text-gray-400">
+        <div className="w-9 text-left">
           Actions
         </div>
       </div>
 
       {/* Table Body */}
-      <div className="divide-y divide-gray-200 dark:divide-gray-800">
+      <div className="divide-y divide-gray-100 dark:divide-gray-800 md:[&>div:nth-child(odd)]:bg-gray-50/40 md:[&>div:nth-child(odd)]:dark:bg-gray-800/40">
         {sortedItems.map((item) => (
           <TableRow
             key={item.id}

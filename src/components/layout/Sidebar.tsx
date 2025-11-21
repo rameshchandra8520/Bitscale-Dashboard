@@ -116,7 +116,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, onMobileClose })
             </button>
             {!isCollapsed && isWorkspaceOpen && (
               <div className="absolute left-3 right-3 top-full z-40 mt-3 rounded-2xl border border-gray-200 bg-white p-3 shadow-xl ring-1 ring-black/5 dark:border-gray-700 dark:bg-gray-900">
-                <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                <div className="mb-2 text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
                   Select Workspace
                 </div>
                 <div className="space-y-1">

@@ -28,7 +28,7 @@ export const ChecklistCard: React.FC = () => {
             <ClipboardList className="h-4 w-4" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Complete product demo</h3>
+            <h3 className="text-sm text-slate-900 dark:text-white">Complete product demo</h3>
             <p className="text-xs text-slate-500 dark:text-slate-300">
               92% of users nailed BitScale after this walkthrough
             </p>
@@ -45,7 +45,7 @@ export const ChecklistCard: React.FC = () => {
             style={{ width: `${progressPercentage}%` }}
           />
         </div>
-        <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">{Math.round(progressPercentage)}%</span>
+        <span className="text-xs text-emerald-600 dark:text-emerald-400">{Math.round(progressPercentage)}%</span>
       </div>
 
       {/* Checklist */}

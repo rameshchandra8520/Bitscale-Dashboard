@@ -43,16 +43,16 @@ export const TableRow: React.FC<TableRowProps> = ({ item, onStarToggle }) => {
   const IconComponent = iconMap[item.icon] || FileText;
 
   return (
-    <div className="group grid grid-cols-1 gap-3 px-4 py-3 transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/50 md:grid-cols-[auto_1fr_auto_auto_auto] md:items-center">
+    <div className="group grid grid-cols-1 gap-2.5 px-3 py-2.5 text-sm transition-colors hover:bg-white dark:hover:bg-gray-800/70 sm:px-4 sm:py-3 md:grid-cols-[auto_minmax(0,1.6fr)_minmax(0,1fr)_140px_52px] md:items-center">
       {/* Icon and Star */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2.5">
         <button
           onClick={onStarToggle}
           className="transition-transform hover:scale-110"
         >
           <Star
             className={cn(
-              'h-5 w-5 transition-colors',
+              'h-4 w-4 transition-colors',
               item.starred
                 ? 'fill-yellow-400 text-yellow-400'
                 : 'text-gray-400 hover:text-yellow-400'
@@ -61,7 +61,7 @@ export const TableRow: React.FC<TableRowProps> = ({ item, onStarToggle }) => {
         </button>
         <div
           className={cn(
-            'flex h-8 w-8 items-center justify-center rounded-lg',
+            'flex h-7 w-7 items-center justify-center rounded-lg',
             item.icon === 'linkedin' && 'bg-blue-100 text-blue-600 dark:bg-blue-900/30',
             item.icon === 'compass' && 'bg-blue-100 text-blue-600 dark:bg-blue-900/30',
             item.icon === 'building-2' && 'bg-orange-100 text-orange-600 dark:bg-orange-900/30',
@@ -81,11 +81,11 @@ export const TableRow: React.FC<TableRowProps> = ({ item, onStarToggle }) => {
       {/* Name */}
       <div className="md:col-span-1">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-medium text-gray-900 dark:text-white">
+          <span className="text-[13px] text-gray-900 dark:text-white sm:text-sm">
             {item.name}
           </span>
           {item.name.includes('Workbook') && (
-            <span className="rounded bg-gray-100 px-1.5 py-0.5 text-xs text-gray-600 dark:bg-gray-800 dark:text-gray-400">
+            <span className="rounded bg-gray-100 px-1 py-0.5 text-[11px] text-gray-600 dark:bg-gray-800 dark:text-gray-400">
               📁
             </span>
           )}
@@ -93,20 +93,18 @@ export const TableRow: React.FC<TableRowProps> = ({ item, onStarToggle }) => {
       </div>
 
       {/* Editor */}
-      <div className="flex items-center gap-2 text-sm">
+      <div className="flex items-center gap-2 text-xs font-medium text-gray-500 dark:text-gray-400 sm:text-sm">
         <Avatar fallback={item.editorAvatar} size="sm" />
-        <span className="text-gray-600 dark:text-gray-400">
-          {item.editorName}
-        </span>
+        <span>{item.editorName}</span>
       </div>
 
       {/* Last Edited */}
-      <div className="text-sm text-gray-600 dark:text-gray-400">
+      <div className="text-xs text-gray-500 dark:text-gray-400 sm:text-sm">
         {item.lastEdited}
       </div>
 
       {/* Actions */}
-      <div className="flex items-center justify-end md:justify-center">
+      <div className="flex items-center justify-end">
         <Dropdown
           trigger={
             <IconButton

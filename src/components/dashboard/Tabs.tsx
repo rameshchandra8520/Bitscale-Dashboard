@@ -18,13 +18,13 @@ interface TabsProps {
 
 export const Tabs: React.FC<TabsProps> = ({ activeTab, onTabChange, className }) => {
   return (
-    <div className={cn('flex gap-6', className)}>
+    <div className={cn('flex items-center gap-4 text-[13px] font-medium sm:text-sm', className)}>
       {tabs.map((tab) => (
         <button
           key={tab.id}
           onClick={() => onTabChange(tab.id)}
           className={cn(
-            'relative pb-3 text-sm font-medium transition-colors',
+            'relative pb-2 transition-colors',
             activeTab === tab.id
               ? 'text-gray-900 dark:text-white'
               : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300'
@@ -32,7 +32,7 @@ export const Tabs: React.FC<TabsProps> = ({ activeTab, onTabChange, className })
         >
           {tab.label}
           {activeTab === tab.id && (
-            <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600" />
+            <div className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-gradient-to-r from-blue-500 to-purple-600" />
           )}
         </button>
       ))}

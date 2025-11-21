@@ -179,7 +179,7 @@ export const LatestFromBitscale: React.FC = () => {
               </div>
 
               <div className="flex flex-1 flex-col justify-center">
-                <h4 className="mb-1 text-sm font-semibold text-[#0A1F2C] dark:text-white">{video.title}</h4>
+                <h4 className="mb-1 text-sm bold text-[#0A1F2C] dark:text-white">{video.title}</h4>
                 <p
                   className="mb-1.5 text-xs text-[#4C5A67] dark:text-slate-300"
                   style={{
