@@ -25,13 +25,14 @@ export const Avatar: React.FC<AvatarProps> = ({
   return (
     <div
       className={cn(
-        'relative inline-flex items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white font-medium overflow-hidden',
+        'relative inline-flex items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white font-medium overflow-hidden aspect-square',
         sizeClasses[size],
         className
       )}
+      style={{ aspectRatio: '1 / 1' }}
     >
       {src ? (
-        <img src={src} alt={alt} className="h-full w-full object-cover" />
+        <img src={src} alt={alt} className="h-full w-full object-cover rounded-full" />
       ) : (
         <span>{fallback || alt.slice(0, 2).toUpperCase()}</span>
       )}

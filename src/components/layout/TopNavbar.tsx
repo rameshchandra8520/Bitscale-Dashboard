@@ -1,9 +1,11 @@
 'use client';
 
 import React from 'react';
-import { Coins, Menu, Moon, Sun } from 'lucide-react';
+import { Coins, Menu, Moon, Sun, User, Settings, HelpCircle, LogOut, ChevronRight } from 'lucide-react';
 import { Avatar } from '@/components/ui/Avatar';
 import { IconButton } from '@/components/ui/IconButton';
+import { Dropdown, DropdownItem } from '@/components/ui/Dropdown';
+import { cn } from '@/lib/utils';
 
 interface TopNavbarProps {
   onMobileMenuToggle: () => void;
@@ -59,13 +61,88 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({
 
           {/* User Avatar */}
           <div className="order-3 sm:order-none">
-            <Avatar
-              src="https://i.pravatar.cc/80?img=33"
-              alt="User avatar"
-              fallback="TM"
-              size="md"
-              className="h-9 w-9 sm:h-10 sm:w-10"
-            />
+            <Dropdown
+              trigger={
+                <button
+                  className="relative inline-flex items-center justify-center rounded-full transition-all duration-200 hover:ring-2 hover:ring-gray-200 dark:hover:ring-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+                  aria-label="Open user menu"
+                >
+                  <Avatar
+                    src="https://i.pravatar.cc/80?img=33"
+                    alt="User avatar"
+                    fallback="TM"
+                    size="md"
+                    className="h-9 w-9 cursor-pointer sm:h-10 sm:w-10 flex-shrink-0"
+                  />
+                </button>
+              }
+              align="right"
+              className="min-w-[280px]"
+            >
+              {/* Profile Header */}
+              <div className="border-b border-gray-100 px-4 py-3 dark:border-gray-700">
+                <div className="flex items-center gap-3">
+                  <Avatar
+                    src="https://i.pravatar.cc/80?img=33"
+                    alt="User avatar"
+                    fallback="TM"
+                    size="md"
+                    className="h-12 w-12"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">
+                      Yash Sharma
+                    </p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                      yash@bitscale.ai
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Menu Items */}
+              <div className="py-1">
+                <DropdownItem
+                  className="flex items-center justify-between px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700/50 transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <User className="h-4 w-4 text-gray-500 dark:text-gray-400" />
+                    <span>Profile</span>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-gray-400" />
+                </DropdownItem>
+
+                <DropdownItem
+                  className="flex items-center justify-between px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700/50 transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <Settings className="h-4 w-4 text-gray-500 dark:text-gray-400" />
+                    <span>Settings</span>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-gray-400" />
+                </DropdownItem>
+
+                <DropdownItem
+                  className="flex items-center justify-between px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700/50 transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <HelpCircle className="h-4 w-4 text-gray-500 dark:text-gray-400" />
+                    <span>Help & Support</span>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-gray-400" />
+                </DropdownItem>
+              </div>
+
+              {/* Sign Out */}
+              <div className="border-t border-gray-100 px-1 py-1 dark:border-gray-700">
+                <DropdownItem
+                  className="flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20 transition-colors"
+                >
+                  <LogOut className="h-4 w-4" />
+                  <span>Sign out</span>
+                </DropdownItem>
+              </div>
+            </Dropdown>
           </div>
         </div>
       </div>
