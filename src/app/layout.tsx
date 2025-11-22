@@ -7,6 +7,9 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Bitscale Dashboard",
   description: "Production-quality dashboard built with Next.js and TailwindCSS",
+  icons: {
+    icon: "/icon.png",
+  },
 };
 
 export default function RootLayout({
